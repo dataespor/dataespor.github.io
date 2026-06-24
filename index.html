@@ -3,396 +3,500 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Espor | Turnuva Yönetim Paneli</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Data Espor | Premium Tournament Hub</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- Ortak Renkler ve Tema Düzeni --- */
+        /* --- Modern Cyberpunk & Espor Renk Paleti --- */
         :root {
-            --bg-color: #1f1f1f;
-            --card-bg: #2a2a2a;
-            --accent-color: #ffb300;
-            --text-color: #ffffff;
-            --text-dark: #1f1f1f;
-            --hover-color: #393939;
-            --discord-color: #5865F2;
-            --google-color: #EA4335;
+            --bg-darker: #0d0d0e;
+            --bg-main: #141416;
+            --card-bg: rgba(26, 26, 29, 0.75);
+            --card-border: rgba(255, 179, 0, 0.15);
+            --accent: #ffb300;
+            --accent-glow: rgba(255, 179, 0, 0.35);
+            --text-main: #ffffff;
+            --text-muted: #8e8e93;
+            
+            /* Oyun Renkleri */
+            --valorant: #ff4655;
+            --cs2: #de9b35;
+            --lol: #0bc6e3;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            padding-bottom: 50px;
+            background-color: var(--bg-darker);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 179, 0, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(11, 198, 227, 0.03) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* --- Header / Navigasyon --- */
+        /* --- Parlayan Üst Bar (Header) --- */
         header {
-            background-color: #151515;
-            padding: 20px 50px;
+            background: rgba(13, 13, 14, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 20px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 3px solid var(--accent-color);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            color: var(--text-color);
+            font-family: 'Syncopate', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #fff 50%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .logo span {
-            color: var(--accent-color);
-        }
-
-        .nav-buttons .btn-login {
-            background-color: var(--accent-color);
-            color: var(--text-dark);
-            border: none;
-            padding: 10px 20px;
+        .btn-login {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 24px;
             font-weight: 600;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: 0.3s;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .nav-buttons .btn-login:hover {
-            background-color: #e09e00;
+        .btn-login:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+            transform: translateY(-2px);
         }
 
-        /* --- Ana Konteyner --- */
+        /* --- Konteyner ve Düzen --- */
         .container {
-            max-width: 1200px;
+            max-width: 1300px;
             margin: 40px auto;
-            padding: 0 20px;
+            padding: 0 30px;
         }
 
-        /* --- Oyun Logoları / Branşlar --- */
+        /* --- Oyun Seçim Odaları (Premium Badges) --- */
         .games-bar {
             display: flex;
-            gap: 20px;
-            margin-bottom: 30px;
+            gap: 15px;
+            margin-bottom: 40px;
             justify-content: center;
+            flex-wrap: wrap;
         }
 
         .game-badge {
-            background: var(--card-bg);
-            padding: 10px 20px;
-            border-radius: 4px;
-            font-weight: 600;
-            border-left: 4px solid var(--accent-color);
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 12px 26px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        /* --- Grid Yapısı --- */
+        .game-badge.val:hover { border-color: var(--valorant); color: var(--valorant); box-shadow: 0 0 15px rgba(255,70,85,0.2); }
+        .game-badge.cs:hover { border-color: var(--cs2); color: var(--cs2); box-shadow: 0 0 15px rgba(222,155,53,0.2); }
+        .game-badge.lol:hover { border-color: var(--lol); color: var(--lol); box-shadow: 0 0 15px rgba(11,198,227,0.2); }
+
+        /* --- Main Layout Grid --- */
         .main-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 30px;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 35px;
+            align-items: start;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 1024px) {
             .main-grid { grid-template-columns: 1fr; }
         }
 
-        /* --- Kart Tasarımları --- */
+        /* --- Glassmorphism Kart Tasarımı --- */
         .card {
-            background-color: var(--card-bg);
-            border-radius: 8px;
-            padding: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            margin-bottom: 25px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
 
         .card-title {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--hover-color);
-            padding-bottom: 10px;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
         }
 
-        /* --- Puan Tablosu (Leaderboard) --- */
+        .card-title i {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* --- Pro Tablo Tasarımı --- */
+        .table-container {
+            overflow-x: auto;
+        }
+
         table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0 10px;
             text-align: left;
         }
 
-        th, td {
-            padding: 12px 15px;
-            border-bottom: 1px solid var(--hover-color);
-        }
-
         th {
-            background-color: #151515;
-            color: var(--accent-color);
+            padding: 15px 20px;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
-        tr:hover {
-            background-color: var(--hover-color);
+        tbody tr {
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 179, 0, 0.05);
+            transform: scale(1.01);
+        }
+
+        td {
+            padding: 18px 20px;
+            font-size: 15px;
+        }
+
+        td:first-child {
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        td:last-child {
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .team-display {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .team-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: #fff;
         }
 
         .player-list {
-            font-size: 12px;
-            color: #b3b3b3;
-            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
         }
 
-        /* --- Form Elemanları (Manuel Veri Girişi) --- */
+        /* --- Modern Form Elemanları --- */
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
             font-size: 14px;
-            color: #ccc;
+            font-weight: 500;
+            color: var(--text-muted);
         }
 
         .form-control {
             width: 100%;
-            padding: 10px;
-            background-color: #151515;
-            border: 1px solid var(--hover-color);
-            color: white;
-            border-radius: 4px;
+            padding: 14px;
+            background: #111112;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
         }
 
         .form-control:focus {
-            border-color: var(--accent-color);
+            border-color: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
             outline: none;
+            background: #151517;
         }
 
         .btn-submit {
-            background-color: var(--accent-color);
-            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--accent) 0%, #e09e00 100%);
+            color: var(--bg-darker);
             border: none;
             width: 100%;
-            padding: 12px;
-            font-weight: 600;
-            border-radius: 4px;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 15px;
+            border-radius: 10px;
             cursor: pointer;
-            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--accent-glow);
         }
 
-        /* --- Modallar (Giriş Yap & Doğrulama) --- */
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--accent-glow);
+        }
+
+        /* --- Neon Modallar --- */
         .modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.8);
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(10px);
             justify-content: center;
             align-items: center;
             z-index: 1000;
         }
 
         .modal-content {
-            background-color: var(--card-bg);
-            padding: 40px;
-            border-radius: 8px;
+            background: #16161a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 45px;
+            border-radius: 20px;
             width: 100%;
-            max-width: 450px;
+            max-width: 440px;
             position: relative;
             text-align: center;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.6);
         }
 
         .close-modal {
             position: absolute;
-            top: 15px; right: 20px;
-            font-size: 24px;
+            top: 20px; right: 25px;
+            font-size: 26px;
             cursor: pointer;
-            color: #aaa;
+            color: var(--text-muted);
+            transition: 0.2s;
         }
 
-        /* --- Sosyal Giriş Butonları --- */
+        .close-modal:hover { color: #fff; }
+
+        /* --- Premium Sosyal Giriş Butonları --- */
         .social-btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
             width: 100%;
-            padding: 12px;
-            margin-bottom: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
             border: none;
-            border-radius: 4px;
+            border-radius: 10px;
             font-weight: 600;
+            font-size: 15px;
             color: white;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.2s ease;
         }
 
-        .btn-discord { background-color: var(--discord-color); }
-        .btn-google { background-color: var(--google-color); }
-        .btn-email { background-color: var(--hover-color); }
+        .btn-discord { background: #5865F2; }
+        .btn-discord:hover { box-shadow: 0 0 15px rgba(88,101,242,0.4); }
         
-        .social-btn:hover { opacity: 0.9; }
-
+        .btn-google { background: #fff; color: #111; font-weight: 700; }
+        .btn-google:hover { box-shadow: 0 0 15px rgba(255,255,255,0.3); }
+        
+        .btn-email { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+        .btn-email:hover { background: rgba(255,255,255,0.1); }
+        
         .or-divider {
-            margin: 20px 0;
-            color: #888;
-            position: relative;
+            margin: 25px 0;
+            color: var(--text-muted);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        /* --- Doğrulama Kodu Alanı --- */
         #verification-zone {
             display: none;
-            margin-top: 20px;
-            border-top: 1px dashed var(--hover-color);
-            padding-top: 20px;
+            margin-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 25px;
         }
     </style>
 </head>
 <body>
 
+    <!-- Header -->
     <header>
-        <div class="logo">DATA<span>ESPOR</span></div>
-        <div class="nav-buttons">
-            <button class="btn-login" onclick="openModal('loginModal')"><i class="fa-solid fa-user-plus"></i> Giriş Yap / Kaydol</button>
-        </div>
+        <div class="logo">DATA // <span>ESPOR</span></div>
+        <button class="btn-login" onclick="openModal('loginModal')">
+            <i class="fa-solid fa-bolt"></i> Giriş Yap
+        </button>
     </header>
 
     <div class="container">
+        <!-- Oyun Seçim Alanı -->
         <div class="games-bar">
-            <div class="game-badge"><i class="fa-solid fa-crosshairs"></i> VALORANT</div>
-            <div class="game-badge"><i class="fa-solid fa-shield-halved"></i> CS2</div>
-            <div class="game-badge"><i class="fa-solid fa-gamepad"></i> LEAGUE OF LEGENDS</div>
+            <div class="game-badge val"><i class="fa-solid fa-crosshairs"></i> VALORANT</div>
+            <div class="game-badge cs"><i class="fa-solid fa-shield-halved"></i> CS2</div>
+            <div class="game-badge lol"><i class="fa-solid fa-gamepad"></i> LEAGUE OF LEGENDS</div>
         </div>
 
+        <!-- Ana Grid -->
         <div class="main-grid">
             
+            <!-- SOL: Canlı Puan Tablosu -->
             <div class="card">
                 <div class="card-title">
-                    <span><i class="fa-solid fa-trophy" style="color: var(--accent-color)"></i> Turnuva Puan Durumu</span>
+                    <i class="fa-solid fa-trophy"></i> Turnuva Puan Durumu
                 </div>
-                <table id="leaderboardTable">
-                    <thead>
-                        <tr>
-                            <th>Sıra</th>
-                            <th>Takım & Oyuncular</th>
-                            <th>O</th>
-                            <th>G</th>
-                            <th>M</th>
-                            <th>Puan</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>1</strong></td>
-                            <td>
-                                <strong>Data Elite</strong>
-                                <span class="player-list">AsLan, Xantares, w0xic, Calyx, MAJ3R</span>
-                            </td>
-                            <td>5</td>
-                            <td>5</td>
-                            <td>0</td>
-                            <td><strong style="color: var(--accent-color)">15</strong></td>
-                        </tr>
-                        <tr>
-                            <td><strong>2</strong></td>
-                            <td>
-                                <strong>Ankara Gücü Esports</strong>
-                                <span class="player-list">İbo, jNsh0w, Rip, cNed, Alfajer</span>
-                            </td>
-                            <td>5</td>
-                            <td>4</td>
-                            <td>1</td>
-                            <td><strong style="color: var(--accent-color)">12</strong></td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-container">
+                    <table id="leaderboardTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 8%">Sıra</th>
+                                <th style="width: 50%">Takım & Kadro</th>
+                                <th>O</th>
+                                <th>G</th>
+                                <th>M</th>
+                                <th>Puan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>01</td>
+                                <td>
+                                    <div class="team-display">
+                                        <span class="team-name">Data Elite</span>
+                                        <span class="player-list">AsLan, Xantares, w0xic, Calyx, MAJ3R</span>
+                                    </div>
+                                </td>
+                                <td>5</td>
+                                <td>5</td>
+                                <td>0</td>
+                                <td><strong>15</strong></td>
+                            </tr>
+                            <tr>
+                                <td>02</td>
+                                <td>
+                                    <div class="team-display">
+                                        <span class="team-name">Ankara Gücü Esports</span>
+                                        <span class="player-list">İbo, jNsh0w, Rip, cNed, Alfajer</span>
+                                    </div>
+                                </td>
+                                <td>5</td>
+                                <td>4</td>
+                                <td>1</td>
+                                <td><strong>12</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
+            <!-- SAĞ: Manuel Veri Giriş Paneli -->
             <div class="card">
                 <div class="card-title">
-                    <span><i class="fa-solid fa-sliders"></i> Veri Yönetim Paneli</span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Veri Yönetimi
                 </div>
-                <p style="font-size:12px; color:#aaa; margin-bottom:15px;">Turnuva yöneticisi olarak takımları ve puanları buradan manuel ekle.</p>
                 
                 <form id="addTeamForm" onsubmit="addTeamRow(event)">
                     <div class="form-group">
-                        <label>Takım Adı</label>
-                        <input type="text" id="teamName" class="form-control" placeholder="Örn: Dark Passage" required>
+                        <label>Takım İsmi</label>
+                        <input type="text" id="teamName" class="form-control" placeholder="Örn: BBL Esports" required>
                     </div>
                     <div class="form-group">
-                        <label>Oyuncular (Virgülle ayır kanka)</label>
-                        <input type="text" id="teamPlayers" class="form-control" placeholder="Örn: Oyuncu1, Oyuncu2, Oyuncu3" required>
+                        <label>Aktif Kadro (Virgülle ayır)</label>
+                        <input type="text" id="teamPlayers" class="form-control" placeholder="Player1, Player2, Player3" required>
                     </div>
-                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div>
-                            <label>Galibiyet (G)</label>
+                            <label>Galibiyet</label>
                             <input type="number" id="teamWins" class="form-control" value="0" min="0">
                         </div>
                         <div>
-                            <label>Mağlubiyet (M)</label>
+                            <label>Mağlubiyet</label>
                             <input type="number" id="teamLosses" class="form-control" value="0" min="0">
                         </div>
                     </div>
-                    <button type="submit" class="btn-submit">Listeye Manuel Ekle</button>
+                    <button type="submit" class="btn-submit">Listeyi Güncelle</button>
                 </form>
             </div>
 
         </div>
     </div>
 
+    <!-- Giriş Modalı -->
     <div id="loginModal" class="modal">
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
-            <h2 style="margin-bottom: 25px;">DATA ESPOR'A KATIL</h2>
+            <h2 style="font-family: 'Syncopate', sans-serif; font-size: 18px; margin-bottom: 30px; letter-spacing: 1px;">Sisteme Bağlan</h2>
             
             <button class="social-btn btn-discord" onclick="authSimulate('Discord')">
-                <i class="fa-brands fa-discord"></i> Discord ile Giriş Yap
+                <i class="fa-brands fa-discord"></i> Discord ile Yetkilendir
             </button>
             
             <button class="social-btn btn-google" onclick="authSimulate('Google')">
-                <i class="fa-brands fa-google"></i> Google ile Giriş Yap
+                <i class="fa-brands fa-google"></i> Google Hesabı ile Gir
             </button>
 
             <div class="or-divider">veya</div>
 
             <div class="form-group" style="text-align: left;">
-                <label>Gmail Adresin</label>
-                <input type="email" id="userEmail" class="form-control" placeholder="isim@gmail.com">
+                <label>E-Posta Adresi</label>
+                <input type="email" id="userEmail" class="form-control" placeholder="Örn: esporcu@gmail.com">
             </div>
             <button class="social-btn btn-email" onclick="sendVerificationCode()">
-                <i class="fa-solid fa-envelope"></i> Doğrulama Kodu Gönder
+                <i class="fa-solid fa-paper-plane"></i> Doğrulama Kodu İste
             </button>
 
             <div id="verification-zone">
-                <p style="font-size: 13px; color: var(--accent-color); margin-bottom: 10px;">
-                    <i class="fa-solid fa-paper-plane"></i> Gmail hesabına 6 haneli kod gönderildi!
+                <p style="font-size: 13px; color: var(--accent); margin-bottom: 12px; font-weight: 500;">
+                    <i class="fa-solid fa-shield-halved"></i> Güvenlik kodu Gmail adresine yollandı!
                 </p>
                 <div class="form-group">
-                    <input type="text" id="verifyCode" class="form-control" placeholder="000000" style="text-align: center; font-size: 18px; letter-spacing: 5px;">
+                    <input type="text" id="verifyCode" class="form-control" placeholder="------" style="text-align: center; font-size: 20px; letter-spacing: 6px; font-weight: 700;">
                 </div>
-                <button class="btn-submit" onclick="verifySuccess()">Kodu Doğrula ve Giriş Yap</button>
+                <button class="btn-submit" onclick="verifySuccess()">Girişi Tamamla</button>
             </div>
-
         </div>
     </div>
 
+    <!-- Mantıksal Scriptler -->
     <script>
-        // Modal Açma / Kapatma Fonksiyonları
-        function openModal(id) {
-            document.getElementById(id).style.display = 'flex';
-        }
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
-        // Elimizle Puan Tablosuna Yeni Takım Ekleme Fonksiyonu (Local)
         function addTeamRow(event) {
             event.preventDefault();
 
@@ -401,56 +505,51 @@
             const wins = parseInt(document.getElementById('teamWins').value) || 0;
             const losses = parseInt(document.getElementById('teamLosses').value) || 0;
             
-            // Maç sayısını ve e-spor standart puanını hesapla (Her galibiyet 3 puan)
             const totalMatches = wins + losses;
             const totalPoints = wins * 3;
 
             const table = document.getElementById('leaderboardTable').getElementsByTagName('tbody')[0];
-            const rowCount = table.rows.length + 1;
+            const rowCount = String(table.rows.length + 1).padStart(2, '0');
 
-            // Yeni satır oluşturup tabloya basıyoruz
             const newRow = table.insertRow();
             newRow.innerHTML = `
-                <td><strong>${rowCount}</strong></td>
+                <td>${rowCount}</td>
                 <td>
-                    <strong>${name}</strong>
-                    <span class="player-list">${players}</span>
+                    <div class="team-display">
+                        <span class="team-name">${name}</span>
+                        <span class="player-list">${players}</span>
+                    </div>
                 </td>
                 <td>${totalMatches}</td>
                 <td>${wins}</td>
                 <td>${losses}</td>
-                <td><strong style="color: var(--accent-color)">${totalPoints}</strong></td>
+                <td><strong>${totalPoints}</strong></td>
             `;
 
-            // Formu temizle
             document.getElementById('addTeamForm').reset();
-            alert(name + " takımı başarıyla turnuva tablosuna eklendi kanka!");
         }
 
-        // Sosyal Medya Simülasyonu
         function authSimulate(platform) {
-            alert(platform + " API bağlantısı tetiklendi. Data Espor sistemine başarıyla giriş yapıldı!");
+            alert(platform + " entegrasyonu simüle edildi. Hoş geldin kanka!");
             closeModal('loginModal');
         }
 
-        // Gmail Kod Doğrulama Adımı Gösterme
         function sendVerificationCode() {
             const email = document.getElementById('userEmail').value;
             if(!email.includes('@')) {
-                alert('Lütfen geçerli bir Gmail adresi gir kanka!');
+                alert('Geçerli bir mail adresi gir kanka.');
                 return;
             }
-            // Kod isteme alanını görünür yapıyoruz
             document.getElementById('verification-zone').style.display = 'block';
         }
 
         function verifySuccess() {
             const code = document.getElementById('verifyCode').value;
             if(code.length >= 4) {
-                alert('Harika! Gmail doğrulama kodu kabul edildi. Giriş yapıldı.');
+                alert('Kod doğrulandı. Data Espor yönetim yetkisi açıldı!');
                 closeModal('loginModal');
             } else {
-                alert('Lütfen gelen kodu eksiksiz gir.');
+                alert('Kodu kontrol et kanka.');
             }
         }
     </script>
